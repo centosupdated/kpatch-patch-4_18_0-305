@@ -1,17 +1,18 @@
 # Set to 1 if building an empty subscription-only package.
-%define empty_package		1
+%define empty_package		0
 
 #######################################################
 # Only need to update these variables and the changelog
 %define kernel_ver	4.18.0-305.el8
 %define kpatch_ver	0.9.3
-%define rpm_ver		0
-%define rpm_rel		0
+%define rpm_ver		1
+%define rpm_rel		1
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
-Source100:		XXX.patch
-#Source101:		YYY.patch
+#
+# https://bugzilla.redhat.com/1954230
+Source100: KVM-VMX-Don-t-use-vcpu-run-internal.ndata-as-an-arra.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -31,7 +32,7 @@ Summary:	Live kernel patching module for kernel-%{kernel_ver_arch}
 
 Group:		System Environment/Kernel
 License:	GPLv2
-ExclusiveArch:	x86_64 ppc64le
+ExclusiveArch:	x86_64
 
 Conflicts:	%{name} < %{version}-%{release}
 
@@ -150,5 +151,8 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Tue May 11 2021 Artem Savkov <asavkov@redhat.com> [1-1.el8]
+- serspace applications can misuse the KVM API to cause a write of 16 bytes at an offset up to 32 GB from vcpu->run [1954230] {CVE-2021-3501}
+
 * Mon May 03 2021 Joe Lawrence <joe.lawrence@redhat.com> [0-0.el8]
 - An empty patch to subscribe to kpatch stream for kernel-4.18.0-305.el8 [1956393]
