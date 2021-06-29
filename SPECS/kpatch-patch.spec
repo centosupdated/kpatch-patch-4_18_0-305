@@ -6,13 +6,16 @@
 %define kernel_ver	4.18.0-305.el8
 %define kpatch_ver	0.9.3
 %define rpm_ver		1
-%define rpm_rel		1
+%define rpm_rel		2
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
 #
 # https://bugzilla.redhat.com/1954230
 Source100: KVM-VMX-Don-t-use-vcpu-run-internal.ndata-as-an-arra.patch
+#
+# https://bugzilla.redhat.com/1962521
+Source101: CVE-2021-33034.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -32,7 +35,7 @@ Summary:	Live kernel patching module for kernel-%{kernel_ver_arch}
 
 Group:		System Environment/Kernel
 License:	GPLv2
-ExclusiveArch:	x86_64
+ExclusiveArch:	x86_64 ppc64le
 
 Conflicts:	%{name} < %{version}-%{release}
 
@@ -151,6 +154,9 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Thu Jun 17 2021 Yannick Cote <ycote@redhat.com> [1-2.el8]
+- kernel: use-after-free in net/bluetooth/hci_event.c when destroying an hci_chan [1962521] {CVE-2021-33034}
+
 * Tue May 11 2021 Artem Savkov <asavkov@redhat.com> [1-1.el8]
 - serspace applications can misuse the KVM API to cause a write of 16 bytes at an offset up to 32 GB from vcpu->run [1954230] {CVE-2021-3501}
 
