@@ -6,7 +6,7 @@
 %define kernel_ver	4.18.0-305.el8
 %define kpatch_ver	0.9.3
 %define rpm_ver		1
-%define rpm_rel		2
+%define rpm_rel		3
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -16,6 +16,12 @@ Source100: KVM-VMX-Don-t-use-vcpu-run-internal.ndata-as-an-arra.patch
 #
 # https://bugzilla.redhat.com/1962521
 Source101: CVE-2021-33034.patch
+#
+# https://bugzilla.redhat.com/1971478
+Source102: CVE-2021-32399.patch
+#
+# https://bugzilla.redhat.com/1975190
+Source103: CVE-2021-33909.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -154,6 +160,10 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Mon Jul 12 2021 Artem Savkov <asavkov@redhat.com> [1-3.el8]
+- kernel: size_t-to-int conversion vulnerability in the filesystem layer [1975190] {CVE-2021-33909}
+- kernel: race condition for removal of the HCI controller [1971478] {CVE-2021-32399}
+
 * Thu Jun 17 2021 Yannick Cote <ycote@redhat.com> [1-2.el8]
 - kernel: use-after-free in net/bluetooth/hci_event.c when destroying an hci_chan [1962521] {CVE-2021-33034}
 
